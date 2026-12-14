@@ -400,15 +400,13 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 .pd-reels::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0c 0,rgba(11,11,12,.2) 22%,rgba(11,11,12,.2) 78%,#0b0b0c);pointer-events:none}
 .pd-reels>.cf-head,.pd-reels>.cf,.pd-reels>.cf-bar{z-index:1}
 .cf-po,.cf-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cf-card.land .cf-v,.cf-card.land .cf-main{object-fit:contain}
-.cf-card.land .cf-blur{filter:blur(22px) brightness(.55) saturate(1.2);transform:scale(1.25)}
 .cf-v{opacity:0;transition:opacity .45s}.cf-card.live .cf-v{opacity:1}
 .cf-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:2px;padding:46px 18px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);transition:opacity .4s}
 .cf-cap span{font-size:12px;letter-spacing:.16em;color:var(--o2);font-weight:700}.cf-cap b{font-size:20px;color:#fff;letter-spacing:-.01em}
 .cf-card.live .cf-cap{opacity:0}.cf-card.live:hover .cf-cap,.cf-card.live.paused .cf-cap{opacity:1}
 .cf-play{position:absolute;z-index:2;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,106,26,.92);box-shadow:0 0 0 10px rgba(255,106,26,.18);opacity:0;transition:opacity .4s;pointer-events:none}
 .cf-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
-.cf-card.on .cf-play{opacity:1}.cf-card.on.live .cf-play{opacity:0}.cf-card.on.live.paused .cf-play{opacity:1}
+.cf-card.on .cf-play{opacity:1}.cf-card.loading .cf-play{animation:cfp 1s ease-in-out infinite}@keyframes cfp{50%{transform:scale(.88);opacity:.6}}.cf-card.on.live .cf-play{opacity:0}.cf-card.on.live.paused .cf-play{opacity:1}
 .cf-n{display:grid;justify-items:center;gap:2px;min-width:140px}.cf-n b{color:#fff;font-size:16px}.cf-n span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cf-s{gap:8px;min-height:44px;padding:0 18px}.cf-s svg{width:18px;height:18px}.cf-s[aria-pressed="true"]{border-color:var(--o);color:var(--o2)}
 .pd-credit{position:absolute;z-index:2;right:max(4vw,16px);bottom:14px;margin:0;font-size:11px;color:#6e6e74;opacity:calc(1 - var(--z,0))}.pd-credit a{color:#8f8f94}
@@ -516,14 +514,14 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
     <div class="cf-head">
       <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg>19 reels</span>
       <h3 class="disp">Shot on camera, <em>cut in post</em></h3>
-      <p class="lede">Swipe or use the arrows. The reel in the middle plays; tap it to pause, and turn the sound on below.</p>
+      <p class="lede">Swipe or use the arrows. Tap the reel in the middle to play it, tap again to pause.</p>
     </div>
     <div class="cf" id="cf" aria-roledescription="carousel" aria-label="Production reels"></div>
     <div class="cf-bar">
       <button class="rb" type="button" id="cf-p" aria-label="Previous reel">←</button>
       <span class="cf-n"><b id="cf-t">HBA Services</b><span id="cf-n">01 / 19</span></span>
       <button class="rb" type="button" id="cf-x" aria-label="Next reel">→</button>
-      <button class="btn ghost cf-s" type="button" id="cf-s" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sound off</span></button>
+      <button class="btn ghost cf-s" type="button" id="cf-s" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sound on</span></button>
     </div>
   </div>
 </section>

@@ -213,12 +213,12 @@ const cfN = document.getElementById('cf-n'), cfT = document.getElementById('cf-t
 const N = REELS.length;
 const pad = n => String(n).padStart(2, '0');
 cf.innerHTML = REELS.map(([f, b, land], i) => `<div class="cf-card${land ? ' land' : ''}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${b}, reel ${i + 1} of ${N}">
-  ${land ? `<img class="cf-po cf-blur" src="reels/${f}.jpg" alt="" loading="lazy" decoding="async">` : ''}<img class="cf-po cf-main" src="reels/${f}.jpg" alt="" loading="lazy" decoding="async">
+  <img class="cf-po" src="reels/${f}.jpg" alt="" loading="lazy" decoding="async">
   <div class="cf-cap"><span>${pad(i + 1)}</span><b>${b}</b></div>
   <span class="cf-play" aria-hidden="true"></span>
 </div>`).join('');
 const cards = [...cf.children];
-let act = 0, onScreen = false, muted = true, vid = null;
+let act = 0, muted = false, vid = null;
 
 function place() {
   const w = cf.clientWidth, cw = cards[0].offsetWidth, gap = Math.min(cw * 0.8, w * 0.3);
@@ -238,20 +238,22 @@ function place() {
   cfT.textContent = REELS[act][1];
   bg.style.backgroundImage = `url(reels/${REELS[act][0]}.jpg)`;
 }
-// only the centre card holds a video; it plays muted until the visitor turns sound on
-function mountVideo() {
+// videos only start when the visitor clicks the centre card; moving to another card stops it
+function stopVideo() {
   if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); vid.remove(); vid = null; }
-  cards.forEach(c => c.classList.remove('live', 'paused'));
-  if (!onScreen) return;
+  cards.forEach(c => c.classList.remove('live', 'paused', 'loading'));
+}
+function playActive() {
   const c = cards[act], f = REELS[act][0];
+  if (vid) { if (vid.paused) { const pr = vid.play(); if (pr) pr.catch(() => {}); } else vid.pause(); c.classList.toggle('paused', vid.paused); return; }
   const v = document.createElement('video');
   v.className = 'cf-v'; v.src = `reels/${f}.mp4`; v.poster = `reels/${f}.jpg`;
   v.muted = muted; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
-  v.addEventListener('playing', () => c.classList.add('live'), { once: true });
-  c.appendChild(v); vid = v;
-  const pr = v.play(); if (pr) pr.catch(() => {});
+  v.addEventListener('playing', () => { c.classList.remove('loading'); c.classList.add('live'); });
+  c.classList.add('loading'); c.appendChild(v); vid = v;
+  const pr = v.play(); if (pr) pr.catch(() => { v.muted = true; const p2 = v.play(); if (p2) p2.catch(() => {}); });
 }
-function go(i) { act = ((i % N) + N) % N; place(); mountVideo(); }
+function go(i) { stopVideo(); act = ((i % N) + N) % N; place(); }
 function setSound(on) {
   muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false'); snd.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
   if (vid) { vid.muted = muted; if (on) { const pr = vid.play(); if (pr) pr.catch(() => {}); } }
@@ -266,16 +268,12 @@ cf.addEventListener('click', e => {
   if (dragged) { dragged = false; return; }
   const c = e.target.closest('.cf-card'); if (!c) return;
   if (!c.classList.contains('on')) return go(+c.dataset.i);
-  if (vid) { if (vid.paused) { const pr = vid.play(); if (pr) pr.catch(() => {}); } else vid.pause(); c.classList.toggle('paused', vid.paused); }
+  playActive();
 });
 rbox.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(act - 1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); go(act + 1); }
 });
-new IntersectionObserver(es => {
-  const was = onScreen; onScreen = es.some(e => e.isIntersecting);
-  if (onScreen && !was) mountVideo();
-  if (!onScreen && vid) vid.pause();
-}, { threshold: 0.25 }).observe(cf);
+new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting) && vid) { vid.pause(); cards[act].classList.add('paused'); } }, { threshold: 0.25 }).observe(cf);
 new ResizeObserver(place).observe(cf);
 place();
