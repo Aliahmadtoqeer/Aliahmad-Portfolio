@@ -359,6 +359,55 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 @media(max-width:720px){.sp-index{display:none}.sc-cover{height:min(62svh,560px)}.sc-row{flex-wrap:nowrap;justify-content:center;gap:8px}.sc-s{width:calc((100vw - 64px)/4);max-width:110px}.sc-s b{font-size:40px}}
 .calm .sp-run{height:auto}.calm .sp-view{position:relative;height:auto;overflow:visible;perspective:none}.calm .sp-stars,.calm .sp-index,.calm .sp-bar{display:none}
 .calm .scn{position:relative;visibility:visible;pointer-events:auto;padding:40px 0}.calm .sc-cover{position:relative;left:auto;top:auto;translate:none;margin:0 auto}.calm .sc-body{position:relative;top:auto;translate:none;margin-top:32px}
+
+/* production: 3D camera + reels */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.prod{background:#09090a;position:relative;border-top:1px solid var(--line)}
+.pd-pin{height:520vh;position:relative}
+.pd-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pd-glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 64% 52%,rgba(255,106,26,.16),transparent 70%),radial-gradient(40% 40% at 70% 70%,rgba(255,154,77,.08),transparent 70%);opacity:calc(1 - var(--z,0))}
+#pd-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pd-copy{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(460px,40vw);transition:opacity .5s}
+.pd-count{display:flex;align-items:center;gap:12px;margin:26px 0 10px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pd-count b{color:#fff;font-size:15px}.pd-count i{display:block;width:64px;height:1px;background:#3a3a40;position:relative;overflow:hidden}
+.pd-count i::after{content:"";position:absolute;inset:0;background:var(--o);transform-origin:left;transform:scaleX(calc(var(--pp,0) / .74))}
+.pd-chs{position:relative;min-height:250px}
+.pd-ch{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s;pointer-events:none}
+.pd-ch.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.pd-ch h3{font-size:clamp(40px,5vw,68px);margin:0 0 16px}
+.pd-ch em,.cf-head em{font-style:italic;background:linear-gradient(180deg,#ff9a4d,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.pd-ch p{color:#b4b4b9;font-size:clamp(16px,1.3vw,18px);max-width:40ch;margin:0}
+.pd-specs{position:absolute;z-index:2;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:200px}
+.pd-spec{position:absolute;right:0;top:50%;transform:translate(0,-40%);margin:0;padding:0;list-style:none;opacity:0;transition:opacity .5s,transform .6s}
+.pd-spec.on{opacity:1;transform:translate(0,-50%)}
+.pd-spec li{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid #26262a;text-align:right}
+.pd-spec b{font-size:22px;color:#fff;letter-spacing:-.02em}.pd-spec span{font-size:13px;color:var(--mute)}
+.pd-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);opacity:calc(1 - var(--pp,0) * 12)}
+.pd-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,10,.9) 0,rgba(9,9,10,.55) 30%,transparent 46%);opacity:calc(1 - var(--z,0))}
+@media(max-width:760px){.pd-stage::before{background:linear-gradient(180deg,rgba(9,9,10,.92) 0,rgba(9,9,10,.6) 30%,transparent 42%)}}
+.pd-flash{position:absolute;inset:0;background:#0b0b0c;opacity:var(--z,0);pointer-events:none;z-index:3}
+.prod.zooming .pd-copy,.prod.zooming .pd-specs{opacity:0}
+.prod.nogl .pd-pin{height:auto}.prod.nogl .pd-stage{position:relative;height:auto;padding:90px 0 20px}.prod.nogl .pd-copy{position:relative;transform:none;top:auto}.prod.nogl .pd-specs,.prod.nogl .pd-hint,.prod.nogl .pd-flash,.prod.nogl #pd-cv{display:none}
+.pd-reels{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,120px);background:radial-gradient(50% 45% at 50% 55%,rgba(255,106,26,.13),transparent 70%),#0b0b0c;overflow:hidden}
+.cf-head{text-align:center;padding:0 max(5vw,16px);margin:0 auto 36px;max-width:760px}
+.cf-head h3{font-size:clamp(36px,5vw,64px);margin:14px 0 12px}.cf-head .lede{margin:0 auto;color:#b4b4b9}
+.cf{--cw:clamp(260px,24vw,340px);--ch:min(calc(var(--cw) * 2.02),78vh);position:relative;height:calc(var(--ch) + 30px);perspective:1500px;touch-action:pan-y}
+.cf-card{position:absolute;left:50%;top:10px;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);border-radius:18px;overflow:hidden;background:#141416;border:1px solid #2a2a2f;box-shadow:0 30px 80px -30px rgba(0,0,0,.9);transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .5s,filter .5s;cursor:pointer;filter:brightness(.55) saturate(.8);transform-style:preserve-3d}
+.cf-card.on{filter:none;cursor:default;border-color:rgba(255,106,26,.55);box-shadow:0 40px 100px -30px rgba(255,106,26,.35),0 30px 80px -30px #000}
+.cf-card.far{pointer-events:none}
+.cf-ph{position:absolute;inset:0;display:grid;align-content:space-between;padding:22px;background:radial-gradient(120% 70% at 50% 110%,hsla(calc(18 + var(--h) * .04),100%,55%,.35),transparent 60%),linear-gradient(160deg,#1c1c20,#0e0e10 60%);color:#fff}
+.cf-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9d9dc}.cf-k svg{width:18px;height:18px;color:var(--o2)}
+.cf-ph b{font-size:clamp(88px,9vw,128px);line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 30%,#77777e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cf-t{font-size:20px;font-weight:700}
+.cf-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,106,26,.92);box-shadow:0 0 0 10px rgba(255,106,26,.18);opacity:0;transition:opacity .4s}
+.cf-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.cf-card.on .cf-play{opacity:1}
+.cf-card iframe{position:absolute;left:0;top:0;width:100%;height:calc(var(--cw) * 2.5);border:0;background:transparent;opacity:0;transition:opacity .5s}
+.cf-card.live iframe{opacity:1}
+.cf-bar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:0 16px}
+.cf-n{min-width:86px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+@media(max-width:900px){.pd-specs{display:none}}
+@media(max-width:760px){.pd-copy{top:calc(68px + 2vh);transform:none;width:calc(100% - 32px)}.pd-count{margin:16px 0 8px}.pd-chs{min-height:200px}.pd-ch h3{font-size:clamp(34px,10vw,46px);margin-bottom:10px}.pd-ch p{font-size:15px}.cf{--cw:min(74vw,300px)}}
 </style>
 </head>
 <body>
@@ -366,7 +415,7 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 <header>
   <a class="mark" href="#top"><i aria-hidden="true"></i>Ali Ahmad</a>
   <nav aria-label="Main">
-    <a href="#showcase">Work</a><a href="#films">Films</a><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#tools">Toolkit</a><a class="hcta" href="#contact">Hire Ali</a>
+    <a href="#showcase">Work</a><a href="#films">Films</a><a href="#production">Production</a><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#tools">Toolkit</a><a class="hcta" href="#contact">Hire Ali</a>
   </nav>
 </header>
 
@@ -426,6 +475,46 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
     </div>
   </div>
   <div class="fgal" id="fgal" aria-label="Stills from the open film" hidden><span class="fg-word">Gallery</span></div>
+</section>
+
+<section class="prod" id="production" aria-labelledby="prod-h">
+  <h2 class="sr" id="prod-h">Production work: shot on camera and edited</h2>
+  <div class="pd-pin" id="pd-pin">
+    <div class="pd-stage">
+      <div class="pd-glow" aria-hidden="true"></div>
+      <canvas id="pd-cv" aria-hidden="true"></canvas>
+      <div class="pd-copy">
+        <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg>Production</span>
+        <p class="pd-count"><b id="pd-n">01</b><i></i><span>03</span></p>
+        <div class="pd-chs">
+          <article class="pd-ch on"><h3 class="disp">Behind the <em>camera</em></h3><p>Beyond AI and CGI, I work with real cameras: shooting on set and cutting the footage into reels for brands.</p></article>
+          <article class="pd-ch"><h3 class="disp">Every <em>part</em> matters</h3><p>Lens, light, framing and movement, planned shot by shot so the edit has the footage it needs.</p></article>
+          <article class="pd-ch"><h3 class="disp">Shot, cut, <em>graded</em></h3><p>From the camera card to the final export: edited, colour graded and finished in post, ready to post.</p></article>
+        </div>
+      </div>
+      <div class="pd-specs" aria-hidden="true">
+        <ul class="pd-spec on"><li><b>Shoot</b><span>On set, on location</span></li><li><b>Edit</b><span>Reels and campaigns</span></li><li><b>Grade</b><span>Colour and finish</span></li></ul>
+        <ul class="pd-spec"><li><b>Lens</b><span>Framing and focus</span></li><li><b>Body</b><span>Capture</span></li><li><b>Monitor</b><span>Every take checked</span></li><li><b>Power</b><span>Long shoot days</span></li></ul>
+        <ul class="pd-spec"><li><b>22</b><span>Production reels below</span></li><li><b>9:16</b><span>Made for social</span></li></ul>
+      </div>
+      <p class="pd-hint" aria-hidden="true">Scroll</p>
+      <div class="pd-flash" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="pd-reels" id="pd-reels">
+    <div class="cf-head">
+      <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg>22 reels</span>
+      <h3 class="disp">Shot on camera, <em>cut in post</em></h3>
+      <p class="lede">Swipe or use the arrows. The reel in the middle plays in Instagram's player.</p>
+    </div>
+    <div class="cf" id="cf" aria-roledescription="carousel" aria-label="Production reels"></div>
+    <div class="cf-bar">
+      <button class="rb" type="button" id="cf-p" aria-label="Previous reel">←</button>
+      <span class="cf-n" id="cf-n">01 / 22</span>
+      <button class="rb" type="button" id="cf-x" aria-label="Next reel">→</button>
+      <a class="link" id="cf-a" href="#" target="_blank" rel="noopener">Open on Instagram ↗</a>
+    </div>
+  </div>
 </section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -879,5 +968,6 @@ function sframe(){if(!spOn)return;const y=scrollY;spVel=y-lastY;lastY=y;warp+=((
 if(!RM){new ResizeObserver(ssize).observe(sc);new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!spOn){spOn=true;lastY=scrollY;requestAnimationFrame(sframe)}else if(!v)spOn=false}).observe(sprun);addEventListener('scroll',()=>{if(!spOn)spPaint()},{passive:true})}
 }
 </script>
+<script type="module" src="production.js"></script>
 </body>
 </html>
