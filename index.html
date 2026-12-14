@@ -715,11 +715,13 @@ function onScroll(){sq=0;hdr.classList.toggle("float",scrollY>60);const vh=inner
 addEventListener('scroll',()=>{if(!sq){sq=1;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 // ===== 3D ring of work =====
+// images inside a box load only when the box nears the screen
+const lazyBox=box=>{if(!box)return;const go=()=>box.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});if(!('IntersectionObserver' in window))return go();new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){go();o.disconnect()}},{rootMargin:'250px 0px'}).observe(box)};
 const stage=document.getElementById('stage'),ring=document.getElementById('ring');
 const items=[];reels.forEach((r,ri)=>r.f.forEach((f,fi)=>items.push([ri,fi])));
 const N=items.length,STEP=360/N;
-ring.innerHTML=items.map(([ri,fi],i)=>{const r=reels[ri],f=r.f[fi];return `<button class="card3" type="button" tabindex="-1" data-i="${i}" style="--a:${r.c[1]}" aria-label="${esc(r.t)}, ${esc(f[3])}"><img src="work/${f[0]}.webp" alt="" decoding="async" draggable="false"></button>`}).join('');
-const cards=[...ring.children];
+ring.innerHTML=items.map(([ri,fi],i)=>{const r=reels[ri],f=r.f[fi];return `<button class="card3" type="button" tabindex="-1" data-i="${i}" style="--a:${r.c[1]}" aria-label="${esc(r.t)}, ${esc(f[3])}"><img data-src="work/${f[0]}.webp" alt="" decoding="async" draggable="false"></button>`}).join('');
+const cards=[...ring.children];lazyBox(stage);
 document.getElementById('dots').innerHTML=reels.map((r,ri)=>`<button type="button" data-r="${ri}" style="--a:${r.c[1]}" aria-label="${esc(r.t)}"><i></i></button>`).join('');
 const dots=[...document.querySelectorAll('#dots button')];
 let R=600,CW=240,rot=0,target=null,vel=0,drag=null,hold=0,act=-1,actR=-1,hover=false,ringOn=false,last=0;
@@ -785,7 +787,8 @@ const films=[
 ];
 const wave=[[0,40],[26,8],[52,0],[14,30],[0,54],[34,12],[60,0],[18,26],[0,44],[30,6],[56,10],[10,36]];
 const fstrip=document.getElementById('fstrip'),frail=document.getElementById('frail'),theater=document.getElementById('theater'),fstage=document.getElementById('fstage'),fgal=document.getElementById('fgal');
-fstrip.innerHTML=films.map((f,i)=>`<button class="fp" type="button" data-i="${i}" style="--k:${i};--t:${wave[i%12][0]}px;--b:${wave[i%12][1]}px" aria-label="Open ${esc(f[1])}, ${esc(f[2])}"><img src="films/${f[0]}-p.webp" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="films/${f[0]}.mp4"></video><i>${String(i+1).padStart(2,'0')}</i><b>${esc(f[1])}</b><small>${esc(f[2])}</small></button>`).join('');
+fstrip.innerHTML=films.map((f,i)=>`<button class="fp" type="button" data-i="${i}" style="--k:${i};--t:${wave[i%12][0]}px;--b:${wave[i%12][1]}px" aria-label="Open ${esc(f[1])}, ${esc(f[2])}"><img data-src="films/${f[0]}-p.webp" alt="" decoding="async"><video muted loop playsinline preload="none" data-src="films/${f[0]}.mp4"></video><i>${String(i+1).padStart(2,'0')}</i><b>${esc(f[1])}</b><small>${esc(f[2])}</small></button>`).join('');
+lazyBox(fstrip);
 frail.innerHTML=films.map((f,i)=>`<li><button type="button" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${esc(f[1])}</button></li>`).join('');
 const fps=[...fstrip.children],rails=[...frail.querySelectorAll('button')],fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 let hotI=-1,openI=-1;
@@ -812,7 +815,7 @@ function openFilm(i){const f=films[i],p=fps[i];hot(-1);openI=i;
  document.getElementById('th-k').textContent=f[2];document.getElementById('th-t').textContent=f[1];document.getElementById('th-d').textContent=f[3];
  document.getElementById('th-w').href=`${V}${f[4]}/view`;document.getElementById('th-n').textContent=`${String(i+1).padStart(2,'0')} / ${films.length}`;
  theater.offsetWidth;requestAnimationFrame(()=>theater.classList.add('open'));
- fgal.innerHTML='<span class="fg-word">Gallery</span>'+[1,2,3,4].map((k,j)=>{const g=gpos[j];return `<button class="fg" type="button" data-k="${k}" style="--k:${j};left:${g[0]}%;top:${g[1]}%;width:${g[2]}%;height:${g[3]*1.4}%" aria-label="${esc(f[1])}, still ${k}"><img src="films/${f[0]}-${k}.webp" alt="${esc(f[1])}, still ${k}" decoding="async"></button>`}).join('');
+ fgal.innerHTML='<span class="fg-word">Gallery</span>'+[1,2,3,4].map((k,j)=>{const g=gpos[j];return `<button class="fg" type="button" data-k="${k}" style="--k:${j};left:${g[0]}%;top:${g[1]}%;width:${g[2]}%;height:${g[3]*1.4}%" aria-label="${esc(f[1])}, still ${k}"><img src="films/${f[0]}-${k}.webp" alt="${esc(f[1])}, still ${k}" loading="lazy" decoding="async"></button>`}).join('');
  fgal.hidden=false;fgal.classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>fgal.classList.add('on')));
  setTimeout(()=>document.getElementById('th-x').focus({preventScroll:true}),RM?0:600)}
 function closeFilm(){if(openI<0)return;const i=openI;openI=-1;theater.classList.remove('open');fgal.classList.remove('on');document.getElementById('th-v').pause();
