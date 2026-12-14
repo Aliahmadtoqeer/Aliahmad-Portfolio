@@ -218,7 +218,7 @@ cf.innerHTML = REELS.map(([f, b, land], i) => `<div class="cf-card${land ? ' lan
   <span class="cf-play" aria-hidden="true"></span>
 </div>`).join('');
 const cards = [...cf.children];
-let act = 0, muted = false, vid = null;
+let act = 0, muted = true, vid = null, onScreen = false;
 
 function place() {
   const w = cf.clientWidth, cw = cards[0].offsetWidth, gap = Math.min(cw * 0.8, w * 0.3);
@@ -253,7 +253,7 @@ function playActive() {
   c.classList.add('loading'); c.appendChild(v); vid = v;
   const pr = v.play(); if (pr) pr.catch(() => { v.muted = true; const p2 = v.play(); if (p2) p2.catch(() => {}); });
 }
-function go(i) { stopVideo(); act = ((i % N) + N) % N; place(); }
+function go(i) { stopVideo(); act = ((i % N) + N) % N; place(); if (onScreen) playActive(); }
 function setSound(on) {
   muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false'); snd.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
   if (vid) { vid.muted = muted; if (on) { const pr = vid.play(); if (pr) pr.catch(() => {}); } }
@@ -274,6 +274,11 @@ rbox.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(act - 1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); go(act + 1); }
 });
-new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting) && vid) { vid.pause(); cards[act].classList.add('paused'); } }, { threshold: 0.25 }).observe(cf);
+// autoplay (muted, as browsers require) while the carousel is on screen; pause when it scrolls away
+new IntersectionObserver(es => {
+  onScreen = es.some(e => e.isIntersecting);
+  if (onScreen) { if (!vid) playActive(); else if (vid.paused && !cards[act].classList.contains('paused')) { const pr = vid.play(); if (pr) pr.catch(() => {}); } }
+  else if (vid) vid.pause();
+}, { threshold: 0.35 }).observe(cf);
 new ResizeObserver(place).observe(cf);
 place();
