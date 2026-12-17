@@ -415,6 +415,22 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 
 @media(max-width:900px){.pd-specs{display:none}}
 @media(max-width:760px){.pd-copy{top:calc(68px + 2vh);transform:none;width:calc(100% - 32px)}.pd-count{margin:16px 0 8px}.pd-chs{min-height:200px}.pd-ch h3{font-size:clamp(34px,10vw,46px);margin-bottom:10px}.pd-ch p{font-size:15px}.cf{--cw:min(74vw,300px)}}
+
+/* human x AI hands */
+.touch{position:relative;background:#0b0b0c}
+.ht-pin{height:230vh;position:relative}
+.ht-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ht-copy{position:absolute;z-index:2;left:50%;top:clamp(84px,13vh,140px);transform:translate(-50%,calc((1 - var(--orb,0)) * 24px));width:min(760px,calc(100% - 32px));text-align:center;opacity:calc(.25 + var(--orb,0) * .75)}
+.ht-copy h2{font-size:clamp(40px,6vw,84px);margin:16px 0 12px}
+.ht-copy em{font-style:italic;background:linear-gradient(180deg,#ff9a4d,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ht-copy p{color:#b4b4b9;font-size:clamp(16px,1.4vw,19px);max-width:52ch;margin:0 auto}
+.ht-scene{position:absolute;left:0;right:0;top:27%;bottom:0}
+#ht-cv{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 30%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 30%,#000 80%,transparent 100%)}
+.ht-orb{position:absolute;left:50%;top:50%;width:min(46vw,520px);aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.4 + var(--orb,0) * .6));border-radius:50%;opacity:var(--orb,0);background:radial-gradient(circle,rgba(255,170,110,.55) 0,rgba(255,106,26,.28) 22%,rgba(255,106,26,.08) 46%,transparent 68%);filter:blur(6px)}
+.ht-orb::after{content:"";position:absolute;inset:38%;border-radius:50%;border:1px solid rgba(255,200,160,.35);box-shadow:0 0 60px rgba(255,140,60,.5),inset 0 0 40px rgba(255,180,120,.35)}
+.ht-credit{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-size:11px;color:#6e6e74}.ht-credit a{color:#8f8f94}
+.touch.nogl .ht-pin{height:auto}.touch.nogl .ht-stage{position:relative;height:auto;padding:110px 0 70px}.touch.nogl .ht-copy{position:relative;left:auto;top:auto;transform:none;margin:0 auto;opacity:1}.touch.nogl .ht-scene{display:none}.touch.nogl .ht-credit{display:none}
+@media(max-width:760px){.ht-scene{top:36%}.ht-orb{width:80vw}}
 </style>
 </head>
 <body>
@@ -439,6 +455,20 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
   </div>
 </section>
 
+
+<section class="touch" id="touch" aria-labelledby="ht-h">
+  <div class="ht-pin" id="ht-pin">
+    <div class="ht-stage">
+      <div class="ht-copy">
+        <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg>Human × AI</span>
+        <h2 class="disp" id="ht-h">Human craft, <em>AI-assisted</em></h2>
+        <p>I plan, animate and edit by hand, and use Google Flow, Veo and Higgsfield to build the shots that would be hard to film.</p>
+      </div>
+      <div class="ht-scene" aria-hidden="true"><div class="ht-orb"></div><canvas id="ht-cv"></canvas></div>
+      <p class="ht-credit">3D models: <a href="https://sketchfab.com/3d-models/human-left-hand-3d-model-free-429c60007456450c82df9b3481a79b93" target="_blank" rel="noopener">“Human Left hand”</a> by iGauravRajput and <a href="https://sketchfab.com/3d-models/robotic-prosthetic-arm-43b482c8526f45709b56434924dc4d3c" target="_blank" rel="noopener">“Robotic Prosthetic Arm”</a> by Daz, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, optimised</p>
+    </div>
+  </div>
+</section>
 
 <section class="band reel" id="showcase" aria-label="Work showcase">
   <div class="reel-head">
@@ -980,6 +1010,7 @@ function sframe(){if(!spOn)return;const y=scrollY;spVel=y-lastY;lastY=y;warp+=((
 if(!RM){new ResizeObserver(ssize).observe(sc);new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!spOn){spOn=true;lastY=scrollY;requestAnimationFrame(sframe)}else if(!v)spOn=false}).observe(sprun);addEventListener('scroll',()=>{if(!spOn)spPaint()},{passive:true})}
 }
 </script>
+<script type="module" src="hands.js"></script>
 <script type="module" src="production.js"></script>
 </body>
 </html>
