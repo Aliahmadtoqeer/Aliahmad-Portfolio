@@ -73,34 +73,7 @@ async function boot() {
     return outer;
   }
   const H = prep(human, 2.6, -Math.PI / 2, -1.15, 0.12);   // human left hand from the left, back of the hand up
-  const R = prep(robot, 3.9, Math.PI / 2, 1.05 - Math.PI, -0.08);     // robot arm from the right
-
-  // Robot: keep the index finger straight and curl the others towards the palm, like a pointing hand.
-  const B = {}; robot.scene.traverse(o => { if (o.isBone) B[o.name.split('_')[0]] = o; });
-  const curl = (n, a) => { if (B[n]) B[n].quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), a)); };
-  [['Bone006', 0.55], ['Bone007', 0.95], ['Bone008', 0.7],     // middle
-   ['Bone009', 0.75], ['Bone010', 1.05], ['Bone011', 0.75],    // ring
-   ['Bone012', 0.9], ['Bone013', 1.1], ['Bone014', 0.8],       // little finger
-   ['Bone016', 0.08], ['Bone017', 0.06],                       // index, barely relaxed
-   ['Bone015', 0.35], ['Bone004', 0.35]].forEach(([n, a]) => curl(n, a));
-
-  // final tilt of each arm (Creation of Adam diagonal)
-  const HZ = 0.24, RZ = 0.16;
-  // find the fingertip that leads: the point of each hand closest to the other, measured on the posed mesh
-  function tip(outer, z, dir) {
-    outer.position.set(0, 0, 0); outer.rotation.set(0, 0, z); outer.updateMatrixWorld(true);
-    let best = null, bx = -Infinity; const v = new THREE.Vector3();
-    outer.traverse(o => {
-      if (!o.isMesh) return;
-      const pos = o.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 40000));
-      for (let i = 0; i < pos.count; i += step) {
-        o.getVertexPosition(i, v); v.applyMatrix4(o.matrixWorld);
-        const x = v.x * dir; if (x > bx) { bx = x; best = v.clone(); }
-      }
-    });
-    return best;                                               // in the group's own (unmoved) space
-  }
-  const hTip = tip(H, HZ, 1), rTip = tip(R, RZ, -1);
+  const R = prep(robot, 3.9, Math.PI / 2, 1.05, -0.08);     // robot arm from the right
 
   let W = 1, Hh = 1, narrow = false;
   function size() { W = cv.clientWidth; Hh = cv.clientHeight; narrow = W / Hh < 0.9; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); }
@@ -117,22 +90,18 @@ async function boot() {
     // frame: keep roughly 5.6 units of width in view, more on narrow screens
     const halfW = narrow ? 1.55 : 2.9;
     const dist = halfW / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect);
-    cam.position.set(sx * 0.4, -sy * 0.25, dist);
+    cam.position.set(sx * 0.4, 0.15 - sy * 0.25, dist);
     cam.lookAt(0, 0, 0);
 
-    // the hands travel in from the edges along a slight diagonal until only the fingertips touch
-    const inP = ss(0.0, 0.72, p);
-    const touch = ss(0.62, 0.74, p);                          // the moment they meet
-    const idle = RM ? 0 : Math.sin(t * 1.1) * 0.012 * (1 - touch);
-    const reach = (1 - inP) * halfW * 1.35;
-    const gap = 0.006 + (1 - ss(0.5, 0.72, p)) * 0.05 + idle;   // ends with the tips just meeting
-    H.rotation.set(0, 0, HZ + (1 - inP) * 0.18);
-    R.rotation.set(0, 0, RZ - (1 - inP) * 0.18);
-    H.position.set(-hTip.x - gap / 2 - reach, -hTip.y - reach * 0.32, 0);
-    R.position.set(-rTip.x + gap / 2 + reach, -rTip.y + reach * 0.32, 0);
-    spark.position.set(0, 0, 0.3);
-    spark.intensity = touch * (7 + (RM ? 0 : Math.sin(t * 3) * 1.5));
-    sec.style.setProperty('--tch', touch.toFixed(3));
+    // the hands slide in from the edges and close the gap, then breathe
+    const inP = ss(0.0, 0.55, p), close = ss(0.45, 0.8, p);
+    const gap = lerp(0.55, 0.12, close) + (RM ? 0 : Math.sin(t * 1.3) * 0.025 * close);
+    const away = (1 - inP) * (halfW * 1.25);
+    H.position.set(-gap / 2 - away, 0.02 + (RM ? 0 : Math.sin(t * 0.9) * 0.02), 0);
+    R.position.set(gap / 2 + away, 0.04 + (RM ? 0 : Math.sin(t * 0.9 + 1.2) * 0.02), 0);
+    H.rotation.z = 0.24 + (1 - inP) * 0.12; R.rotation.z = 0.16 - (1 - inP) * 0.12;
+    spark.position.set((H.position.x + R.position.x) / 2, 0.02, 0.25);
+    spark.intensity = close * (6 + (RM ? 0 : Math.sin(t * 3) * 1.5));
 
     renderer.render(scene, cam);
     raf = requestAnimationFrame(frame);
