@@ -415,6 +415,30 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 
 @media(max-width:900px){.pd-specs{display:none}}
 @media(max-width:760px){.pd-copy{top:calc(68px + 2vh);transform:none;width:calc(100% - 32px)}.pd-count{margin:16px 0 8px}.pd-chs{min-height:200px}.pd-ch h3{font-size:clamp(34px,10vw,46px);margin-bottom:10px}.pd-ch p{font-size:15px}.cf{--cw:min(74vw,300px)}}
+
+/* websites */
+.ws-head{text-align:center;max-width:760px;margin:0 auto clamp(40px,6vw,80px)}
+.ws-head h2{margin:16px 0 12px}.ws-head em{font-style:italic;background:linear-gradient(180deg,#ff9a4d,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}.ws-head .lede{margin:0 auto}
+.ws{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(64px,9vw,130px)}
+.ws.flip .ws-dev{order:2}.ws:last-child{margin-bottom:0}
+.ws-dev{position:relative;padding:0 9% 8% 0}
+.ws.flip .ws-dev{padding:0 0 8% 9%}
+.lap{position:relative}
+.lap-scr{position:relative;aspect-ratio:16/10;border-radius:14px 14px 4px 4px;background:#0a0a0b;border:1px solid #2c2c31;padding:1.6%;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset}
+.lap-scr video{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px;display:block;background:#111}
+.lap-base{height:clamp(10px,1.4vw,16px);margin:0 -6%;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#3a3a40,#1c1c20 60%,#111114);position:relative}
+.lap-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#26262b}
+.phn{position:absolute;right:0;bottom:0;width:24%;aspect-ratio:390/844;border-radius:clamp(16px,2.4vw,30px);background:#0a0a0b;border:1px solid #33333a;padding:2.4%;box-shadow:0 30px 70px -20px rgba(0,0,0,.95),-10px 0 40px -10px rgba(255,106,26,.18)}
+.ws.flip .phn{right:auto;left:0}
+.phn-scr{position:relative;width:100%;height:100%;border-radius:clamp(12px,1.9vw,24px);overflow:hidden;background:#111}
+.phn-scr::before{content:"";position:absolute;z-index:1;left:50%;top:2%;width:30%;height:2.6%;transform:translateX(-50%);border-radius:99px;background:#000}
+.phn-scr video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ws-i{font-size:14px;font-weight:700;color:var(--o2);letter-spacing:.14em;margin:0 0 10px}
+.ws-txt h3{font-size:clamp(40px,5vw,64px);margin:0 0 16px}
+.ws-txt>p:not(.ws-i):not(.ws-role){color:#c9c9cd;font-size:clamp(16px,1.3vw,18px);margin:0 0 20px;max-width:46ch}
+.ws-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ws-role{margin:0 0 22px}
+@media(max-width:900px){.ws,.ws.flip{grid-template-columns:1fr}.ws.flip .ws-dev{order:0}}
 </style>
 </head>
 <body>
@@ -422,7 +446,7 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
 <header>
   <a class="mark" href="#top"><i aria-hidden="true"></i>Ali Ahmad</a>
   <nav aria-label="Main">
-    <a href="#showcase">Work</a><a href="#films">Films</a><a href="#production">Production</a><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#tools">Toolkit</a><a class="hcta" href="#contact">Hire Ali</a>
+    <a href="#showcase">Work</a><a href="#films">Films</a><a href="#production">Production</a><a href="#websites">Websites</a><a href="#work">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#tools">Toolkit</a><a class="hcta" href="#contact">Hire Ali</a>
   </nav>
 </header>
 
@@ -531,6 +555,44 @@ header.float nav{gap:clamp(10px,1.8vw,24px);flex-wrap:nowrap;align-items:center}
   <figure><img id="lb-i" alt=""></figure>
   <div class="lb-bot"><button type="button" id="lb-p" aria-label="Previous image">← Prev</button><span id="lb-n"></span><button type="button" id="lb-nx" aria-label="Next image">Next →</button></div>
 </div>
+
+<section class="band webs" id="websites" aria-labelledby="webs-h">
+  <div class="wrap">
+    <div class="ws-head">
+      <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg>Websites</span>
+      <h2 class="disp" id="webs-h">Websites I’ve <em>built</em></h2>
+      <p class="lede">Two live sites, designed and built end to end. The recordings play as you scroll; open either one to try it yourself.</p>
+    </div>
+    <article class="ws">
+      <div class="ws-dev" aria-hidden="true">
+        <div class="lap"><div class="lap-scr"><video class="ws-v" muted loop playsinline preload="none" poster="sites/mq-desk.jpg" data-src="sites/mq-desk.mp4"></video></div><div class="lap-base"></div></div>
+        <div class="phn"><div class="phn-scr"><video class="ws-v" muted loop playsinline preload="none" poster="sites/mq-mob.jpg" data-src="sites/mq-mob.mp4"></video></div></div>
+      </div>
+      <div class="ws-txt">
+        <p class="ws-i">01</p>
+        <h3 class="disp">MIRQASMO</h3>
+        <p>A site for a Pakistani maker of surgical, dental and beauty instruments with over 40 years of manufacturing. Instruments turn in 3D as you scroll, and a switch moves between retail and trade buyers, with a quote basket and English, German and Urdu.</p>
+        <div class="ws-tags"><span class="tag">3D product showcase</span><span class="tag">Retail + trade (B2B)</span><span class="tag">Quote basket</span><span class="tag">EN · DE · اردو</span></div>
+        <p class="ws-role mute small">Website design and build</p>
+        <a class="btn" href="https://claude.ai/artifact/Fck533rFtzQ6jbR1R55oam" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+    </article>
+    <article class="ws flip">
+      <div class="ws-dev" aria-hidden="true">
+        <div class="lap"><div class="lap-scr"><video class="ws-v" muted loop playsinline preload="none" poster="sites/aq-desk.jpg" data-src="sites/aq-desk.mp4"></video></div><div class="lap-base"></div></div>
+        <div class="phn"><div class="phn-scr"><video class="ws-v" muted loop playsinline preload="none" poster="sites/aq-mob.jpg" data-src="sites/aq-mob.mp4"></video></div></div>
+      </div>
+      <div class="ws-txt">
+        <p class="ws-i">02</p>
+        <h3 class="disp">AHQDAS</h3>
+        <p>An online store for kids’ clothing, from newborn to 12 years. A playful lookbook opens the site, the new collection hangs on a line you can browse, and every piece can be added to the bag with cash on delivery.</p>
+        <div class="ws-tags"><span class="tag">E-commerce</span><span class="tag">Kids fashion</span><span class="tag">Lookbook</span><span class="tag">Mobile first</span></div>
+        <p class="ws-role mute small">Website design and build</p>
+        <a class="btn" href="https://claude.ai/artifact/2bExH63CJxyZNt4MumRqvv" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section class="band" id="about">
   <div class="wrap about">
@@ -979,6 +1041,11 @@ function sframe(){if(!spOn)return;const y=scrollY;spVel=y-lastY;lastY=y;warp+=((
  spPaint();requestAnimationFrame(sframe)}
 if(!RM){new ResizeObserver(ssize).observe(sc);new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!spOn){spOn=true;lastY=scrollY;requestAnimationFrame(sframe)}else if(!v)spOn=false}).observe(sprun);addEventListener('scroll',()=>{if(!spOn)spPaint()},{passive:true})}
 }
+
+// websites: recordings load and play only while on screen
+(()=>{const vs=[...document.querySelectorAll('.ws-v')];if(!vs.length)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.25});
+vs.forEach(v=>io.observe(v))})();
 </script>
 <script type="module" src="production.js"></script>
 </body>
