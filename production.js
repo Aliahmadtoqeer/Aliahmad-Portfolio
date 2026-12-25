@@ -100,6 +100,12 @@ async function boot() {
     parts.push({ o, home: o.position.clone(), d: local, rot });
   });
 
+  // top face of the camera body (lens left out), so falling snow can settle on it
+  const bodyBox = new THREE.Box3();
+  src.traverse(o => { if (!o.isMesh) return; const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()); if (!(c.z > 0.09 && Math.abs(c.x) < 0.02)) bodyBox.union(b); });
+  const topPts = [[bodyBox.min.x, bodyBox.min.z], [bodyBox.max.x, bodyBox.min.z], [bodyBox.min.x, bodyBox.max.z], [bodyBox.max.x, bodyBox.max.z]].map(([x, z]) => new THREE.Vector3(x, bodyBox.max.y, z));
+  const tv = new THREE.Vector3();
+
   // our own picture on the camera's rear screen (the file's screen sits at z ≈ -0.052, facing back)
   const STEX = document.createElement('canvas'); STEX.width = 1024; STEX.height = 704;
   const sctx = STEX.getContext('2d'); const stex = new THREE.CanvasTexture(STEX); stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = 4;
@@ -191,10 +197,21 @@ async function boot() {
 
     if (now - lastTex > 90) { drawScreen(t); lastTex = now; }
     renderer.render(scene, cam);
+
+    // tell the snow where the top of the camera is on screen (only while it is whole and in view)
+    const cr = cv.getBoundingClientRect();
+    const ys = [], xs = [];
+    for (const q of topPts) { tv.copy(q).applyMatrix4(model.matrixWorld).project(cam); xs.push(cr.left + (tv.x + 1) / 2 * cr.width); ys.push(cr.top + (1 - tv.y) / 2 * cr.height); }
+    // the near top edge of the body: the two top corners lowest on screen, left to right
+    const near = ys.map((y, i) => [y, i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(([, i]) => i).sort((a, b) => xs[a] - xs[b]);
+    const [ia, ib] = near, lx = xs[ia], rx = xs[ib], ly = ys[ia], ry = ys[ib];
+    const inset = (rx - lx) * 0.1;
+    window.__camSurf = { x: lx + inset, w: rx - lx - inset * 2, y: ly + (ry - ly) * 0.1 + 2, dy: (ry - ly) * 0.8, show: ex < 0.03 && zoom < 0.02 && p < 0.5 };
     raf = requestAnimationFrame(frame);
   }
   new IntersectionObserver(es => {
     visible = es.some(e => e.isIntersecting);
+    if (!visible) window.__camSurf = null;
     if (visible && !raf) raf = requestAnimationFrame(frame);
   }, { rootMargin: '10% 0px' }).observe(pin);
   sec.classList.add('gl');
